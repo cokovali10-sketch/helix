@@ -8,10 +8,10 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: {{ .Values.namespace }}
+  {{- with .Values.namespaceLabels }}
   labels:
-    {{ if .Values.namespaceLabels }}
-    {{ include "helix.labels" . | nindent 4 }}
-    {{ end }}
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 {{ end }}
 
 {{/* ConfigMap for API configuration */}}
@@ -23,13 +23,13 @@ metadata:
     {{ include "helix.labels" . | nindent 4 }}
 data:
   {{ $cfg := .Values.api }}
-  APP_ENV: "{{ $cfg.env | default "production" }}"
-  APP_DEBUG: "{{ $cfg.debug | default "false" }}"
-  APP_LOG_LEVEL: "{{ $cfg.logLevel | default "info" }}"
+  APP_ENV: {{ $cfg.env | default "production" | quote }}
+  APP_DEBUG: {{ $cfg.debug | default "false" | quote }}
+  APP_LOG_LEVEL: {{ $cfg.logLevel | default "info" | quote }}
   DATABASE_URL: "postgresql://helix:helix-password@postgres:5432/helix"
   REDIS_URL: "redis://redis:6379"
   NATS_URL: "nats://nats:4222"
-  GIN_MODE: "{{ $cfg.ginMode | default "release" }}"
+  GIN_MODE: {{ $cfg.ginMode | default "release" | quote }}
 
 {{/* API Deployment */}}
 apiVersion: apps/v1
