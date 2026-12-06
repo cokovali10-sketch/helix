@@ -16,6 +16,7 @@
 [![Lines](https://img.shields.io/badge/lines-~45k-a78bfa)](#components)
 [![Status](https://img.shields.io/badge/status-early%20alpha-f59e0b)](#honest-assessment)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![CI](https://github.com/cokovali10-sketch/helix/actions/workflows/ci.yml/badge.svg)](https://github.com/cokovali10-sketch/helix/actions)
 
 > Helix continues ApexGuard's event generation with full storage, analytics and
 > querying. It replaces ClickHouse + Prometheus with a purpose-built TSDB tuned
